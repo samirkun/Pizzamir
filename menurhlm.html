@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Menú PIZZAMIR</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+<style>
+    /* ===== FONDO GENERAL ===== */
+    body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Brillo animado de fondo */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: -80px;
+        background:
+            radial-gradient(circle at 10% 0%, rgba(255,208,0,0.18) 0%, transparent 55%),
+            radial-gradient(circle at 90% 20%, rgba(224,0,0,0.22) 0%, transparent 60%),
+            radial-gradient(circle at 50% 100%, rgba(255,255,255,0.12) 0%, transparent 60%);
+        opacity: 0.7;
+        mix-blend-mode: screen;
+        animation: bgMove 22s ease-in-out infinite alternate;
+        z-index: -1;
+    }
+
+    @keyframes bgMove {
+        0% { transform: translate3d(0,0,0) scale(1); }
+        100% { transform: translate3d(-30px,-25px,0) scale(1.08); }
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(17,17,17,0.95);
+        padding: 15px 0;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        z-index: 3000;
+        border-bottom: 1px solid #222;
+        backdrop-filter: blur(6px);
+        animation: fadeDown 0.8s ease-out;
+    }
+
+    @keyframes fadeDown {
+        0% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    nav a {
+        position: relative;
+        color: #FFD000;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 600;
+        transition: 0.3s;
+        padding-bottom: 3px;
+    }
+    nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg,#FFD000,#E00000);
+        transition: width 0.25s ease-out;
+    }
+    nav a:hover {
+        color: #E00000;
+    }
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    /* ===== TÍTULO MENÚ ===== */
+    h1 {
+        font-family: 'Bungee', sans-serif;
+        font-size: 60px;
+        text-align: center;
+        color: #FFD000;
+        margin-top: 120px;
+        animation: popIn 0.9s ease-out;
+        text-shadow: 0 0 20px rgba(255,208,0,0.5);
+        position: relative;
+    }
+
+    @keyframes popIn {
+        0% { opacity: 0; transform: scale(0.6) translateY(20px); }
+        80% { transform: scale(1.08) translateY(0); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Línea "de fuego" animada debajo del título */
+    h1::after {
+        content: "";
+        display: block;
+        width: 180px;
+        height: 4px;
+        margin: 18px auto 0;
+        background: linear-gradient(90deg,#FFD000,#E00000,#FFD000);
+        box-shadow: 0 0 16px rgba(255,208,0,0.7);
+        border-radius: 999px;
+        animation: fireLine 2.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes fireLine {
+        0% { transform: scaleX(0.7); opacity: 0.7; }
+        50% { transform: scaleX(1.1); opacity: 1; }
+        100% { transform: scaleX(0.85); opacity: 0.85; }
+    }
+
+    /* ===== CONTENEDOR PRODUCTOS ===== */
+    .productos-container {
+        width: 80%;
+        margin: auto;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        padding-bottom: 100px;
+        animation: fadeUp 1.2s ease-out;
+        perspective: 1000px;
+    }
+
+    @keyframes fadeUp {
+        0% { opacity: 0; transform: translateY(30px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TARJETA PRODUCTO ===== */
+    .producto {
+        background: radial-gradient(circle at top, #1a1a1a 0, #050505 70%);
+        width: 260px;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #333;
+        transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        animation: floatIn 0.8s ease forwards, cardFloat 7s ease-in-out 1s infinite;
+        transform-origin: center center;
+    }
+
+    .producto:nth-child(1) { animation-delay: 0.2s, 1.0s; }
+    .producto:nth-child(2) { animation-delay: 0.35s, 1.1s; }
+    .producto:nth-child(3) { animation-delay: 0.5s, 1.2s; }
+    .producto:nth-child(4) { animation-delay: 0.65s, 1.3s; }
+    .producto:nth-child(5) { animation-delay: 0.8s, 1.4s; }
+    .producto:nth-child(6) { animation-delay: 0.95s, 1.5s; }
+
+    @keyframes floatIn {
+        0%   { opacity: 0; transform: scale(0.7) translateY(40px) rotateX(12deg); }
+        60%  { transform: scale(1.05) translateY(-4px) rotateX(0deg); }
+        100% { opacity: 1; transform: scale(1) translateY(0) rotateX(0deg); }
+    }
+
+    @keyframes cardFloat {
+        0%   { transform: translateY(0) rotate3d(1,1,0,0deg); }
+        50%  { transform: translateY(-6px) rotate3d(1,1,0,3deg); }
+        100% { transform: translateY(0) rotate3d(1,1,0,0deg); }
+    }
+
+    .producto::before {
+        content: "";
+        position: absolute;
+        inset: -30%;
+        background: radial-gradient(circle, rgba(255,208,0,0.22) 0, transparent 60%);
+        opacity: 0;
+        transition: opacity .3s ease, transform .3s ease;
+        filter: blur(10px);
+        z-index: -1;
+    }
+
+    .producto:hover::before {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    .producto:hover {
+        transform: translateY(-10px) scale(1.08) rotate3d(1,1,0,5deg);
+        border-color: #FFD000;
+        box-shadow: 0 0 28px rgba(255,208,0,0.45);
+    }
+
+    .producto img {
+        width: 100%;
+        border-radius: 10px;
+        transition: transform .3s ease, filter .3s ease;
+        animation: softPulse 5s infinite ease-in-out;
+    }
+
+    @keyframes softPulse {
+        0%   { transform: scale(1); }
+        50%  { transform: scale(1.03); }
+        100% { transform: scale(1); }
+    }
+
+    .producto:hover img {
+        transform: scale(1.1);
+        filter: brightness(1.18) contrast(1.03);
+    }
+
+    .producto h3 {
+        margin: 15px 0 5px;
+        color: #FFD000;
+        font-family: 'Bungee', sans-serif;
+        text-align: center;
+        text-shadow: 0 0 10px rgba(255,208,0,0.4);
+        letter-spacing: 1px;
+    }
+
+    /* ===== BOTÓN VOLVER ===== */
+    .volver {
+        display: block;
+        text-align: center;
+        margin: 40px auto;
+        padding: 15px 25px;
+        background: #FFD000;
+        color: #000;
+        font-family: 'Bungee', sans-serif;
+        text-decoration: none;
+        border-radius: 10px;
+        width: 200px;
+        transition: transform .25s ease, background .25s ease, box-shadow .25s ease, color .25s ease;
+        animation: fadeUp 1s ease-out 0.4s backwards, btnGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes btnGlow {
+        0%   { box-shadow: 0 0 0 rgba(255,208,0,0.0); }
+        50%  { box-shadow: 0 0 22px rgba(255,208,0,0.7); }
+        100% { box-shadow: 0 0 0 rgba(255,208,0,0.0); }
+    }
+
+    .volver:hover {
+        background: #E00000;
+        color: #fff;
+        transform: scale(1.08) translateY(-2px);
+        box-shadow: 0 0 22px rgba(224,0,0,0.7);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+        nav {
+            gap: 18px;
+            font-size: 16px;
+        }
+        h1 {
+            font-size: 42px;
+            margin-top: 100px;
+        }
+        .productos-container {
+            width: 90%;
+            gap: 25px;
+        }
+        .producto {
+            width: 90%;
+            max-width: 320px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="paginarhlm.html">Inicio</a>
+    <a href="paginarhlm.html#nosotros">Nosotros</a>
+    <a href="menurhlm.html">Menú</a>
+    <a href="paginarhlm.html#experiencia">Experiencia</a>
+    <a href="paginarhlm.html#encuesta">Encuesta</a>
+    <a href="paginarhlm.html#contacto">Contáctanos</a>
+</nav>
+
+<h1>NUESTRO MENÚ</h1>
+
+<div class="productos-container">
+
+    <div class="producto">
+        <img src="campesina.jpeg" alt="Pizza Campesina">
+        <h3>Pizza Campesina</h3>
+    </div>
+
+    <div class="producto">
+        <img src="pollochamp.png" alt="Pizza Pollo con Champiñones">
+        <h3>Pizza Pollo con Champiñones</h3>
+    </div>
+
+    <div class="producto">
+        <img src="peperoni.jpg" alt="Pizza Peperoni">
+        <h3>Pizza Peperoni</h3>
+    </div>
+
+    <div class="producto">
+        <img src="hawaiana.png" alt="Pizza Hawaiana">
+        <h3>Pizza Hawaiana</h3>
+    </div>
+
+    <div class="producto">
+        <img src="mixta.png" alt="Pizza Mixta">
+        <h3>Pizza Mixta</h3>
+    </div>
+
+    <div class="producto">
+        <img src="mexicana.png" alt="Pizza Mexicana">
+        <h3>Mexicana WEY</h3>
+    </div>
+
+</div>
+
+<a href="paginarhlm.html" class="volver">VOLVER</a>
+
+</body>
+</html>

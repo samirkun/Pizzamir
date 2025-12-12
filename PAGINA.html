@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PIZZAMIR</title>
+
+<!-- Fuente gruesa estilo banner -->
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: #111;
+        padding: 15px 0;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        z-index: 3000;
+        border-bottom: 1px solid #222;
+    }
+    nav a {
+        color: #FFD000;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        color: #E00000;
+    }
+
+    /* HERO */
+    .hero {
+        height: 100vh;
+        background: url('banner.png') center/cover no-repeat;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    /* HUMO (capa baja) */
+    .smoke {
+        position: absolute;
+        inset: 0;
+        background: url('smoke.png') center/cover no-repeat;
+        opacity: 0.35;
+        animation: moveSmoke 12s infinite alternate ease-in-out;
+        z-index: 1;
+        pointer-events: none;
+    }
+    @keyframes moveSmoke {
+        0% { transform: translateY(0px) scale(1.1); opacity: 0.35; }
+        100% { transform: translateY(-35px) scale(1.2); opacity: 0.55; }
+    }
+
+    /* CAPA OSCURA ENCIMA DEL HUMO */
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+        z-index: 2;
+    }
+
+    /* TEXTO ENCIMA DE TODO */
+    .hero-text {
+        position: relative;
+        text-align: center;
+        z-index: 3;
+    }
+    .hero-text h1 {
+        font-family: 'Bungee', sans-serif;
+        font-size: 120px;
+        color: #FFD000;
+        font-weight: 900;
+        letter-spacing: 4px;
+        margin: 0;
+        text-shadow: 0 0 20px #FFD000;
+        /* 🔥 Animaciones combinadas */
+        animation: dropIn 0.8s ease-out forwards, glow 3s infinite ease-in-out 1s;
+        opacity: 0; /* se muestra al terminar dropIn */
+    }
+    @keyframes glow {
+        0% { text-shadow: 0 0 8px #FFD000; }
+        50% { text-shadow: 0 0 25px #FFD000; }
+        100% { text-shadow: 0 0 8px #FFD000; }
+    }
+    /* Entrada desde arriba */
+    @keyframes dropIn {
+        0% {
+            opacity: 0;
+            transform: translateY(-40px) scale(0.95);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .hero-text p {
+        font-family: 'Bungee', sans-serif;
+        font-size: 32px;
+        color: #FFD000;
+        margin-top: 20px;
+        text-shadow: 0 0 10px rgba(255,208,0,0.6);
+        opacity: 0;
+        animation: fadeUp 0.9s ease-out forwards 0.4s;
+    }
+    @keyframes fadeUp {
+        0% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* BOTÓN WHATSAPP EN HERO */
+    .hero-btn {
+        margin-top: 35px;
+        opacity: 0;
+        animation: fadeUp 0.9s ease-out forwards 0.6s;
+    }
+    .hero-btn a {
+        display: inline-block;
+        padding: 14px 30px;
+        border-radius: 999px;
+        border: 2px solid #FFD000;
+        background: rgba(0,0,0,0.7);
+        color: #FFD000;
+        font-family: 'Bungee', sans-serif;
+        font-size: 22px;
+        text-decoration: none;
+        letter-spacing: 2px;
+        transition: 0.3s;
+    }
+    .hero-btn a:hover {
+        background: #FFD000;
+        color: #000;
+    }
+
+    /* SECCIONES */
+    section {
+        width: 75%;
+        margin: auto;
+        padding: 80px 0;
+        border-bottom: 1px solid #222;
+        text-align: center;
+    }
+    h2 {
+        font-family: 'Bungee', sans-serif;
+        font-size: 50px;
+        color: #FFD000;
+        margin-bottom: 20px;
+    }
+    p {
+        font-size: 22px;
+        line-height: 1.6;
+    }
+
+    /* WHATSAPP */
+    .whatsapp {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        z-index: 4000;
+        animation: pulse 2s infinite;
+    }
+    .whatsapp img {
+        width: 75px;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+        100% { transform: scale(1); }
+    }
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="MENU.HTML">Menú</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#contacto">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+    <div class="smoke"></div>
+    <div class="hero-text">
+        <h1>PIZZAMIR</h1>
+        <p>La Mejor Pizza · Sabor que se Siente</p>
+
+        <div class="hero-btn">
+            <a href="https://wa.me/573208309482?text=Hola%20quiero%20una%20pizza%20🔥" target="_blank">
+                PEDIR POR WHATSAPP
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<section id="nosotros">
+    <h2>QUIÉNES SOMOS</h2>
+    <p>
+        Somos una pizzería cucuteña con alma de barrio, pero con la mano bien fina pa’ la cocina.
+        Aquí no venís solo a llenar el estómago… venís a parchar, a relajarte y a probar una pizza hecha con cariño del bueno.
+        Masa artesanal + ingredientes frescos = 🔥
+    </p>
+
+    <h2 style="margin-top:60px;">MISIÓN & VISIÓN</h2>
+    <p>
+        <b>MISIÓN:</b> Llevar a cada mesa una pizza que no solo se come, sino que se disfruta. Queremos que cada bocado te haga decir “ufff, qué delicia”, y que se note la pasión con la que cocinamos. Somos barrio, sí… pero con nivel. <br><br>
+        <b>VISIÓN:</b> Ser esa pizzería que todo el mundo recomienda sin pensarlo, la que decís con orgullo:<br><br>
+        <span style="font-size: 26px; color:#FFD000;">“Parce, allá sí saben hacer las cosas bien.”</span>
+    </p>
+</section>
+
+<!-- NUEVA SECCIÓN -->
+<section id="experiencia">
+    <h2>NUESTRA EXPERIENCIA</h2>
+    <p>
+        En Pizzamir combinamos tradición, sabor auténtico y un ambiente único.  
+        Cada pizza está hecha con dedicación, masa artesanal y los ingredientes más frescos.  
+        Nuestro objetivo es ofrecer una experiencia que no solo se come… ¡se vive! 🔥🍕  
+        Desde el primer bocado hasta el último, queremos que sientas la pasión que ponemos en cada receta.
+    </p>
+</section>
+
+<section id="contacto">
+    <h2>CONTÁCTANOS</h2>
+    <p>Haz tu pedido directo por WhatsApp 🍕🔥</p>
+    <p><b>Horario:</b> Fines de semana y festivos · 6:00 p.m. – 10:00 p.m.</p>
+</section>
+
+<!-- WHATSAPP BOTÓN -->
+<a class="whatsapp" href="https://wa.me/573208309482?text=Hola%20quiero%20una%20pizza%20papu%20🔥" target="_blank">
+    <img src="whatsapp.png">
+</a>
+
+</body>
+</html>

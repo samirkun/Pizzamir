@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZZAMIR | La Mejor Pizza Artesanal de Cúcuta</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 1. VARIABLES GLOBALES */
+        :root {
+            --color-dark: #000000;
+            --color-mid-dark: #101010;
+            --color-light-dark: #222222;
+            --color-accent-yellow: #FFD000;
+            --color-accent-red: #E00000;
+            --color-text-light: #fff;
+            --font-banner: 'Bungee', sans-serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        /* 2. BASE STYLES */
+        body {
+            margin: 0;
+            background: var(--color-dark);
+            color: var(--color-text-light);
+            font-family: var(--font-body);
+            scroll-behavior: smooth;
+        }
+
+        /* 3. SCROLL SPY EFFECT (para la transición de la nav) */
+        .scrolled nav {
+            background-color: rgba(0, 0, 0, 0.95); /* Semi-transparente cuando se hace scroll */
+            padding: 10px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 4. NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--color-mid-dark);
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: clamp(20px, 4vw, 50px);
+            z-index: 3000;
+            border-bottom: 1px solid var(--color-light-dark);
+            transition: all 0.4s ease-in-out; /* Transición para el scroll effect */
+        }
+        nav a {
+            color: var(--color-accent-yellow);
+            text-decoration: none;
+            font-size: clamp(16px, 1.5vw, 20px);
+            font-weight: 600;
+            position: relative;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--color-accent-red);
+        }
+        nav a::after { /* Animación de subrayado */
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: var(--color-accent-red);
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+            left: 0;
+            background: var(--color-accent-red);
+        }
+
+        /* 5. HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: url('banner.png') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .smoke {
+            position: absolute;
+            inset: 0;
+            background: url('smoke.png') center/cover no-repeat;
+            opacity: 0.35;
+            animation: moveSmoke 12s infinite alternate ease-in-out;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes moveSmoke {
+            0% { transform: translateY(0px) scale(1.1); opacity: 0.35; }
+            100% { transform: translateY(-35px) scale(1.2); opacity: 0.55; }
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            z-index: 3;
+            padding: 20px;
+        }
+
+        .hero-title {
+            font-family: var(--font-banner);
+            font-size: clamp(60px, 10vw, 120px);
+            color: var(--color-accent-yellow);
+            font-weight: 900;
+            letter-spacing: 4px;
+            margin: 0;
+            text-shadow: 0 0 20px var(--color-accent-yellow);
+            animation: dropIn 0.8s ease-out forwards, glow 3s infinite ease-in-out 1s;
+            opacity: 0;
+        }
+        @keyframes glow {
+            0% { text-shadow: 0 0 8px var(--color-accent-yellow); }
+            50% { text-shadow: 0 0 25px var(--color-accent-yellow); }
+            100% { text-shadow: 0 0 8px var(--color-accent-yellow); }
+        }
+        @keyframes dropIn {
+            0% { opacity: 0; transform: translateY(-40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hero-tagline {
+            font-family: var(--font-banner);
+            font-size: clamp(20px, 3vw, 32px);
+            color: var(--color-accent-yellow);
+            margin-top: 20px;
+            text-shadow: 0 0 10px rgba(255,208,0,0.6);
+            opacity: 0;
+            animation: fadeUp 0.9s ease-out forwards 0.4s;
+        }
+
+        .hero-btn {
+            margin-top: 35px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease-out forwards 0.6s;
+        }
+        .hero-btn a {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 999px;
+            border: 2px solid var(--color-accent-yellow);
+            background: rgba(0,0,0,0.7);
+            color: var(--color-accent-yellow);
+            font-family: var(--font-banner);
+            font-size: clamp(18px, 2vw, 22px);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(255, 208, 0, 0.4);
+        }
+        .hero-btn a:hover {
+            background: var(--color-accent-yellow);
+            color: var(--color-dark);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--color-accent-yellow);
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 6. SECCIONES DE CONTENIDO */
+        .content-section {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 80px 0;
+            border-bottom: 1px solid var(--color-light-dark);
+            text-align: center;
+        }
+
+        h2 {
+            font-family: var(--font-banner);
+            font-size: clamp(35px, 5vw, 50px);
+            color: var(--color-accent-yellow);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .content-section p {
+            font-size: clamp(16px, 2vw, 20px);
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        
+        /* 7. MISIÓN Y VISIÓN - Diseño en Tarjeta */
+        .mission-vision-container {
+            display: flex;
+            flex-wrap: wrap; /* Permite que se apilen en móvil */
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .mission-card, .vision-card {
+            flex: 1 1 45%; /* Ocupa casi la mitad en escritorio */
+            min-width: 280px; /* Ancho mínimo antes de apilar */
+            padding: 30px;
+            border-radius: 12px;
+            background-color: var(--color-mid-dark);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: left;
+        }
+        
+        .mission-card:hover, .vision-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 208, 0, 0.15);
+        }
+
+        .mission-card h3, .vision-card h3 {
+            font-family: var(--font-banner);
+            font-size: 26px;
+            color: var(--color-accent-red);
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--color-accent-yellow);
+            padding-bottom: 10px;
+        }
+
+        .vision-highlight {
+            font-size: clamp(18px, 2.5vw, 24px);
+            font-weight: 700;
+            color: var(--color-accent-yellow);
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            background-color: var(--color-light-dark);
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        /* 8. CONTACTO */
+        .contact-action {
+            font-size: clamp(20px, 2.5vw, 26px);
+            font-weight: 600;
+            color: var(--color-accent-yellow);
+            margin-bottom: 20px;
+        }
+        
+        .contact-schedule {
+            font-size: clamp(16px, 2vw, 20px);
+        }
+
+        /* 9. FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background-color: var(--color-mid-dark);
+            border-top: 1px solid var(--color-light-dark);
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* 10. WHATSAPP FLOTANTE */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 4000;
+            animation: pulse 2s infinite;
+            display: block;
+        }
+        .whatsapp-btn img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            transition: transform 0.2s;
+        }
+        .whatsapp-btn img:hover {
+            transform: scale(1.1);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 208, 0, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 208, 0, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 208, 0, 0); }
+        }
+
+        /* 11. FORMULARIO ENCUESTA (adaptado al estilo PIZZAMIR) */
+        .form-section form {
+            max-width: 750px;
+            margin: 30px auto 0;
+            text-align: left;
+            background: var(--color-mid-dark);
+            padding: 30px 25px;
+            border-radius: 18px;
+            border: 1px solid var(--color-light-dark);
+            box-shadow: 0 0 25px rgba(0,0,0,0.6);
+        }
+        .form-section label,
+        .form-section p.question {
+            font-weight: 600;
+            color: var(--color-accent-yellow);
+            margin-bottom: 6px;
+            display: block;
+            font-size: 16px;
+        }
+        .form-section input[type="text"],
+        .form-section input[type="number"],
+        .form-section input[type="range"],
+        .form-section select,
+        .form-section textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 18px;
+            background: var(--color-dark);
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            font-family: var(--font-body);
+        }
+        .form-section input[type="range"] {
+            padding: 0;
+        }
+        .form-section input[type="text"]:focus,
+        .form-section input[type="number"]:focus,
+        .form-section input[type="range"]:focus,
+        .form-section select:focus,
+        .form-section textarea:focus {
+            border-color: var(--color-accent-yellow);
+            box-shadow: 0 0 10px rgba(255,208,0,0.4);
+        }
+        .form-section .options-group {
+            margin-bottom: 18px;
+        }
+        .form-section .options-group label {
+            color: #fff;
+            font-weight: 400;
+            margin-left: 4px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+        .form-section .options-group input {
+            margin-right: 6px;
+        }
+        .form-section button[type="submit"] {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--color-accent-yellow);
+            color: var(--color-dark);
+            border: none;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: var(--font-banner);
+        }
+        .form-section button[type="submit"]:hover {
+            background: var(--color-accent-red);
+            color: #fff;
+            box-shadow: 0 0 18px rgba(224,0,0,0.7);
+            transform: translateY(-1px);
+        }
+
+        /* 12. MEDIA QUERIES (RESPONSIVE) */
+        @media (max-width: 600px) {
+            nav {
+                gap: 15px;
+            }
+            nav a {
+                font-size: 14px;
+            }
+            .content-section {
+                padding: 60px 0;
+            }
+            .mission-card, .vision-card {
+                flex: 1 1 100%; /* Ocupa todo el ancho en móviles */
+                min-width: auto;
+            }
+            .whatsapp-btn img {
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav id="navbar">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="menurhlm.html">Menú</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#encuesta">Encuesta</a>
+            <a href="#contacto">Contáctanos</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="smoke"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">PIZZAMIR</h1>
+                <p class="hero-tagline">La Mejor Pizza · Sabor que se Siente</p>
+
+                <div class="hero-btn">
+                    <a href="https://wa.me/573208309482?text=Hola%20quiero%20una%20pizza%20🔥" target="_blank" aria-label="Pedir por WhatsApp">
+                        PEDIR POR WHATSAPP
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="content-section">
+            <h2>QUIÉNES SOMOS</h2>
+            <p>
+                Somos una pizzería cucuteña con alma de barrio, pero con la mano bien fina pa’ la cocina.
+                Aquí no venís solo a llenar el estómago… venís a parchar, a relajarte y a probar una pizza hecha con cariño del bueno.
+                Masa artesanal + ingredientes frescos = ¡Sabor que revienta! 🔥
+            </p>
+
+            <h2>MISIÓN & VISIÓN</h2>
+            <div class="mission-vision-container">
+                <article class="mission-card">
+                    <h3>MISIÓN</h3>
+                    <p>
+                        Llevar a cada mesa una pizza que no solo se come, sino que se disfruta. Queremos que cada bocado te haga decir “ufff, qué delicia”, y que se note la pasión con la que cocinamos. Somos barrio, sí… pero con nivel. 
+                    </p>
+                </article>
+                <article class="vision-card">
+                    <h3>VISIÓN</h3>
+                    <p>
+                        Ser esa pizzería que todo el mundo recomienda sin pensarlo, la que decís con orgullo:
+                        <span class="vision-highlight">“Parce, allá sí saben hacer las cosas bien.”</span>
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="experiencia" class="content-section">
+            <h2>NUESTRA EXPERIENCIA 🔥🍕</h2>
+            <p>
+                En Pizzamir combinamos tradición, sabor auténtico y un ambiente único.
+                Cada pizza está hecha con dedicación, masa artesanal y los ingredientes más frescos, seleccionados con rigor.
+                Nuestro objetivo es ofrecer una experiencia que no solo se come… ¡se vive! Desde el primer bocado hasta el último, queremos que sientas la pasión que ponemos en cada receta.
+            </p>
+        </section>
+
+        <!-- ENCUESTA -->
+        <section id="encuesta" class="content-section form-section">
+            <h2>Encuesta de Satisfacción</h2>
+            <p>Ayúdanos a mejorar tu parche en Pizzamir respondiendo estas preguntas 🙌</p>
+
+            <form action="#" method="post">
+
+              <!-- 1. Nombre -->
+              <label for="nombre">1. ¿Cómo te llamas?</label>
+              <input type="text" id="nombre" name="nombre" required>
+
+              <!-- 2. Edad -->
+              <label for="edad">2. ¿Cuántos años tienes?</label>
+              <input type="number" id="edad" name="edad" min="1" required>
+
+              <!-- 3. Tipo de cliente -->
+              <label for="tipo_cliente">3. ¿Vienes solo o acompañado?</label>
+              <select id="tipo_cliente" name="tipo_cliente" required>
+                <option value="solo">Solo</option>
+                <option value="pareja">Con mi pareja</option>
+                <option value="amigos">Con amigos</option>
+                <option value="familia">Con la familia</option>
+              </select>
+
+              <!-- 4. Pizza fav -->
+              <label for="pizza_favorita">4. ¿Cuál es tu pizza favorita?</label>
+              <input type="text" id="pizza_favorita" name="pizza_favorita">
+
+              <!-- 5. Tamaño -->
+              <p class="question">5. ¿Qué tamaño de pizza prefieres?</p>
+              <div class="options-group">
+                <input type="radio" id="personal" name="tamano" value="personal" required>
+                <label for="personal">Personal</label><br>
+                <input type="radio" id="mediana" name="tamano" value="mediana">
+                <label for="mediana">Mediana</label><br>
+                <input type="radio" id="familiar" name="tamano" value="familiar">
+                <label for="familiar">Familiar</label>
+              </div>
+
+              <!-- 6. Ingredientes extra -->
+              <p class="question">6. ¿Cuáles ingredientes extra te gustan?</p>
+              <div class="options-group">
+                <input type="checkbox" id="queso" name="extras" value="queso">
+                <label for="queso">Queso extra</label><br>
+                <input type="checkbox" id="tocineta" name="extras" value="tocineta">
+                <label for="tocineta">Tocineta</label><br>
+                <input type="checkbox" id="pina" name="extras" value="pina">
+                <label for="pina">Piña</label><br>
+                <input type="checkbox" id="jalapeno" name="extras" value="jalapeno">
+                <label for="jalapeno">Jalapeño</label>
+              </div>
+
+              <!-- 7. Forma de pago -->
+              <label for="pago">7. ¿Cómo prefieres pagar?</label>
+              <select id="pago" name="pago" required>
+                <option value="efectivo">Efectivo</option>
+                <option value="tarjeta">Tarjeta</option>
+                <option value="nequi">Nequi</option>
+                <option value="daviplata">Daviplata</option>
+              </select>
+
+              <!-- 8. Calificación servicio -->
+              <label for="servicio">8. Del 1 al 10, ¿cómo calificas nuestro servicio?</label>
+              <input type="range" id="servicio" name="servicio" min="1" max="10">
+
+              <!-- 9. Opinión -->
+              <label for="opinion">9. ¿Qué mejorarías?</label>
+              <textarea id="opinion" name="opinion" rows="3"></textarea>
+
+              <!-- 10. Volverías -->
+              <p class="question">10. ¿Volverías a nuestra pizzería?</p>
+              <div class="options-group">
+                <input type="radio" id="si" name="volver" value="si" required>
+                <label for="si">Sí</label><br>
+                <input type="radio" id="no" name="volver" value="no">
+                <label for="no">No</label>
+              </div>
+
+              <button type="submit">Enviar</button>
+
+            </form>
+        </section>
+
+        <section id="contacto" class="content-section" style="border-bottom: none;">
+            <h2>CONTÁCTANOS</h2>
+            <p class="contact-action">Haz tu pedido directo por WhatsApp ahora mismo.</p>
+            <p>
+                <span class="contact-schedule">
+                    Horario: Fines de semana y festivos<br> 6:00 p.m. – 10:00 p.m.
+                </span>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>PIZZAMIR &copy; 2025 | Cúcuta.</p>
+    </footer>
+
+    <a class="whatsapp-btn" href="https://wa.me/573208309482?text=Hola%20quiero%20una%20pizza%20papu%20🔥" target="_blank" aria-label="Chat de WhatsApp">
+        <img src="whatsapp.png" alt="Icono de WhatsApp">
+    </a>
+
+    <script>
+        const nav = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.body.classList.add('scrolled');
+            } else {
+                document.body.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>

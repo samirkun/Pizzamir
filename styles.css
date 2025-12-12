@@ -1,0 +1,340 @@
+/* VARIABLES GLOBALES */
+:root {
+    --color-primary: #000;
+    --color-secondary: #111;
+    --color-accent-yellow: #FFD000;
+    --color-accent-red: #E00000;
+    --color-text-light: #fff;
+    --font-banner: 'Bungee', sans-serif;
+    --font-body: Arial, sans-serif;
+}
+
+/* BASE STYLES */
+body {
+    margin: 0;
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+/* NAV BAR */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 3000;
+}
+
+nav {
+    background: var(--color-secondary);
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    border-bottom: 1px solid #222;
+}
+
+nav a {
+    color: var(--color-accent-yellow);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-accent-red);
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    /* Asegúrate de que banner.png exista */
+    background: url('banner.png') center/cover no-repeat; 
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 60px; /* Espacio para la barra de navegación fija */
+}
+
+/* HUMO (capa baja) */
+.smoke {
+    position: absolute;
+    inset: 0;
+    /* Asegúrate de que smoke.png exista */
+    background: url('smoke.png') center/cover no-repeat; 
+    opacity: 0.35;
+    animation: moveSmoke 12s infinite alternate ease-in-out;
+    z-index: 1;
+    pointer-events: none;
+}
+@keyframes moveSmoke {
+    0% { transform: translateY(0px) scale(1.1); opacity: 0.35; }
+    100% { transform: translateY(-35px) scale(1.2); opacity: 0.55; }
+}
+
+/* CAPA OSCURA ENCIMA DEL HUMO */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 2;
+}
+
+/* CONTENIDO HERO */
+.hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 3;
+    padding: 20px;
+}
+
+.hero-title {
+    font-family: var(--font-banner);
+    font-size: 120px;
+    color: var(--color-accent-yellow);
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin: 0;
+    text-shadow: 0 0 20px var(--color-accent-yellow);
+    /* 🔥 Animaciones combinadas */
+    animation: dropIn 0.8s ease-out forwards, glow 3s infinite ease-in-out 1s;
+    opacity: 0; 
+}
+@keyframes glow {
+    0% { text-shadow: 0 0 8px var(--color-accent-yellow); }
+    50% { text-shadow: 0 0 25px var(--color-accent-yellow); }
+    100% { text-shadow: 0 0 8px var(--color-accent-yellow); }
+}
+/* Entrada desde arriba */
+@keyframes dropIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-40px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hero-tagline {
+    font-family: var(--font-banner);
+    font-size: 32px;
+    color: var(--color-accent-yellow);
+    margin-top: 20px;
+    text-shadow: 0 0 10px rgba(255,208,0,0.6);
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out forwards 0.4s;
+}
+
+.hero-btn {
+    margin-top: 35px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease-out forwards 0.6s;
+}
+.hero-btn a {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: 2px solid var(--color-accent-yellow);
+    background: rgba(0,0,0,0.7);
+    color: var(--color-accent-yellow);
+    font-family: var(--font-banner);
+    font-size: 22px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+.hero-btn a:hover {
+    background: var(--color-accent-yellow);
+    color: var(--color-primary);
+    transform: scale(1.05);
+}
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SECCIONES DE CONTENIDO */
+.content-section {
+    width: 85%; /* Se aumentó el ancho para móviles */
+    max-width: 1100px; /* Máximo ancho en escritorio */
+    margin: auto;
+    padding: 80px 0;
+    border-bottom: 1px solid #222;
+    text-align: center;
+}
+
+h2 {
+    font-family: var(--font-banner);
+    font-size: 50px;
+    color: var(--color-accent-yellow);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+h3 {
+    font-family: var(--font-banner);
+    font-size: 30px;
+    color: var(--color-accent-red);
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.content-section p {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* MISIÓN Y VISIÓN ESPECÍFICO */
+.mission-vision-title {
+    margin-top: 60px;
+}
+
+.mission-vision-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.mission, .vision {
+    flex-basis: 50%;
+    padding: 20px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background-color: #080808;
+}
+
+.vision-highlight {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--color-accent-yellow);
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* CONTACTO ESPECÍFICO */
+.contact-action {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-accent-yellow);
+}
+
+.contact-schedule {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    background-color: var(--color-secondary);
+    border-top: 1px solid #222;
+    font-size: 16px;
+}
+
+/* WHATSAPP FLOTANTE */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 4000;
+    animation: pulse 2s infinite;
+    display: block;
+}
+.whatsapp-btn img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: transform 0.2s;
+}
+.whatsapp-btn img:hover {
+    transform: scale(1.05);
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); } /* Reduje el escalado para ser menos intrusivo */
+    100% { transform: scale(1); }
+}
+
+/* MEDIA QUERIES (RESPONSIVE DESIGN) */
+
+/* Pantallas pequeñas (Móviles) */
+@media (max-width: 768px) {
+    /* Navbar */
+    nav {
+        gap: 20px;
+        padding: 10px 0;
+    }
+    nav a {
+        font-size: 16px;
+        font-weight: 500;
+    }
+    
+    /* Hero */
+    .hero-title {
+        font-size: 70px; /* Reducir el tamaño del título principal */
+        letter-spacing: 2px;
+    }
+
+    .hero-tagline {
+        font-size: 24px;
+    }
+    
+    .hero-btn a {
+        padding: 10px 20px;
+        font-size: 18px;
+    }
+
+    /* Secciones de Contenido */
+    .content-section {
+        padding: 40px 0;
+        width: 90%;
+    }
+
+    h2 {
+        font-size: 35px;
+    }
+
+    .content-section p {
+        font-size: 18px;
+    }
+
+    /* Misión/Visión */
+    .mission-vision-container {
+        flex-direction: column; /* Apilar en pantallas pequeñas */
+        gap: 20px;
+        text-align: center;
+    }
+    .mission, .vision {
+        flex-basis: 100%;
+        padding: 15px;
+    }
+    .vision-highlight {
+        font-size: 22px;
+    }
+    
+    /* WhatsApp Flotante */
+    .whatsapp-btn img {
+        width: 60px;
+        height: 60px;
+    }
+}
